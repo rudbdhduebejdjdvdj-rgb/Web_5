@@ -21,6 +21,33 @@
 .faq{background:#f5f7f2}.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw}.faq-list details{border-bottom:1px solid #d8e0d6;padding:20px 0}.faq-list summary{font:700 14px Manrope;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}.faq-list summary:after{content:"+";font-size:19px;color:#78904d}.faq-list details[open] summary:after{content:"−"}.faq-list details p{font-size:12px;line-height:1.8;color:var(--muted);max-width:620px}
 .contact{background:var(--ink);color:white;padding:105px 8vw}.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:8vw}.contact h2{font:700 clamp(39px,4.5vw,59px)/1.02 Manrope;letter-spacing:-.065em;margin:17px 0}.contact-copy>p{color:#b5c5b9;font-size:13px;line-height:1.9;max-width:390px}.contact-detail{margin-top:35px;border-top:1px solid #ffffff2a}.contact-detail div{padding:15px 0;border-bottom:1px solid #ffffff2a;display:flex;justify-content:space-between;gap:20px;font-size:11px}.contact-detail span:first-child{color:#91a398}.contact-detail a{color:var(--lime)}.form-card{background:#fff;color:var(--ink);padding:34px;border-radius:23px}.form-card h3{font:700 22px Manrope;margin:0 0 7px}.form-card>p{font-size:11px;color:#748178;margin:0 0 25px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-card label{display:block;font-size:10px;font-weight:700;margin:0 0 8px}.form-card input,.form-card select,.form-card textarea{width:100%;border:1px solid #dfe6dc;border-radius:10px;padding:13px;margin-bottom:16px;background:#fafbf8;font-size:11px;color:var(--ink)}.form-card textarea{min-height:90px;resize:vertical}.consent{display:flex;gap:9px;align-items:flex-start;font-size:9px!important;line-height:1.5;color:#718074;font-weight:400!important}.consent input{width:auto;margin:1px 0 0}.form-card button{width:100%;margin-top:8px}.form-note{font-size:9px;color:#8b968d;line-height:1.5;margin:12px 0 0}
 footer{padding:27px 8vw;background:#0b1d18;color:#90a197;display:flex;justify-content:space-between;gap:25px;font-size:10px}.footer-brand{font:800 15px Manrope;color:#fff}.footer-right{text-align:right;line-height:1.8}.demo-tag{position:fixed;bottom:15px;left:15px;z-index:30;background:#fff;color:#425246;border:1px solid #dce5d8;padding:9px 13px;border-radius:999px;font-size:9px;box-shadow:0 5px 25px #00000012}
+
+/* JDP Solar AI assistant preview */
+.assistant-launch{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border:0;border-radius:50%;background:var(--lime);color:var(--ink);box-shadow:0 12px 35px #071b1470;display:grid;place-items:center;cursor:pointer;transition:.25s}
+.assistant-launch:hover{transform:translateY(-3px) scale(1.03);background:var(--lime2)}
+.assistant-launch svg{width:27px;height:27px}
+.assistant-panel{position:fixed;right:22px;bottom:96px;z-index:61;width:min(390px,calc(100vw - 28px));height:min(570px,calc(100dvh - 125px));background:#fff;border:1px solid #dfe7dc;border-radius:23px;box-shadow:0 25px 90px #071b1438;display:none;overflow:hidden;flex-direction:column}
+.assistant-panel.open{display:flex;animation:assistantIn .22s ease-out}
+@keyframes assistantIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.assistant-top{background:var(--ink);color:#fff;padding:19px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.assistant-identity{display:flex;align-items:center;gap:11px}
+.assistant-avatar{width:38px;height:38px;border-radius:13px;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-size:19px}
+.assistant-name{font:700 13px Manrope}.assistant-sub{font-size:10px;color:#b8c9bd;margin-top:3px}
+.assistant-close{border:0;background:#ffffff16;color:#fff;border-radius:10px;width:34px;height:34px;font-size:19px;cursor:pointer}
+.assistant-status{padding:9px 18px;background:#f0f5e9;color:#5b753e;font-size:9px;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.assistant-status i{width:6px;height:6px;border-radius:50%;background:#9bc84b}
+.assistant-content{padding:20px;overflow:auto;flex:1;background:#fbfcf9}
+.assistant-bubble{background:#fff;border:1px solid #e5ebe1;border-radius:4px 16px 16px 16px;padding:15px;font-size:12px;line-height:1.75;color:#46564b}
+.assistant-bubble strong{color:var(--ink)}
+.assistant-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.assistant-suggestions span{font-size:10px;border:1px solid #dce6d7;border-radius:999px;padding:8px 10px;color:#52664d;background:#fff}
+.assistant-limit{border-top:1px solid #e8eee5;padding:12px 17px 15px;background:#fff}
+.assistant-limit-row{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#78877b;margin-bottom:9px}
+.assistant-meter{height:4px;background:#edf1ea;border-radius:9px;overflow:hidden}.assistant-meter span{display:block;width:0;height:100%;background:#9ac84c}
+.assistant-disabled{display:flex;gap:9px;align-items:center;background:#f5f7f2;border:1px solid #e5ebe1;border-radius:12px;padding:12px;margin-top:12px;color:#718074;font-size:10px;line-height:1.5}
+.assistant-disabled b{color:var(--ink)}
+@media(max-width:720px){.assistant-launch{right:15px;bottom:15px;width:58px;height:58px}.assistant-panel{right:10px;bottom:82px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 100px));border-radius:20px}}
+
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
 @media(max-width:950px){.nav{padding:0 5vw}.navlinks{gap:15px}.hero-copy{padding:75px 5vw}.section,.calculator,.contact{padding-left:6vw;padding-right:6vw}.calc-grid,.contact-grid{gap:5vw}.solutions{gap:12px}.solution-body{padding:22px}.project{min-height:330px}}
 @media(max-width:720px){.announcement{font-size:8px}.nav{height:68px}.brand{font-size:18px}.menu{display:block}.nav-cta{display:none}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:22px 6vw 28px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.navlinks a{font-size:14px}.hero{grid-template-columns:1fr}.hero-copy{padding:75px 7vw 50px}.hero h1{font-size:clamp(47px,13vw,68px)}.hero-image{min-height:340px;background-position:center}.hero-note{margin-top:40px;flex-wrap:wrap;gap:13px 20px}.trust{padding:23px 7vw;justify-content:flex-start;flex-wrap:wrap}.trust-label{width:100%}.trust-item{font-size:10px}.section{padding:78px 7vw}.section-head{display:block;margin-bottom:32px}.section-head>p{margin-top:20px}.solutions{grid-template-columns:1fr}.solution-img{height:210px}.solution p{min-height:0}.calculator{padding:78px 7vw}.calc-grid{grid-template-columns:1fr;gap:34px}.calc-card{padding:24px}.calc-result{gap:10px}.result-value{font-size:24px}.steps{grid-template-columns:1fr 1fr;gap:12px}.step{padding:20px 14px}.step h3{margin-top:24px;font-size:16px}.project-grid{grid-template-columns:1fr}.project{min-height:320px}.project-review{min-height:0}.project-review .review-image{height:190px}.why-grid{grid-template-columns:1fr;gap:35px}.why-image{min-height:300px;order:2}.faq-grid{grid-template-columns:1fr;gap:22px}.contact{padding:78px 7vw}.contact-grid{grid-template-columns:1fr;gap:35px}.form-card{padding:24px}.form-row{grid-template-columns:1fr;gap:0}footer{padding:24px 7vw;flex-direction:column}.footer-right{text-align:left}.demo-tag{bottom:9px;left:9px;font-size:8px}}
@@ -100,6 +127,18 @@ footer{padding:27px 8vw;background:#0b1d18;color:#90a197;display:flex;justify-co
 </main>
 <footer><div><div class="footer-brand">✳ JDP SOLAR</div><p>Soluciones energéticas para hogares y empresas.</p></div><div class="footer-right">Propuesta web conceptual · Datos y contenidos sujetos a validación<br>© <span id="year"></span> JDP Solar</div></footer>
 <div class="demo-tag">Propuesta conceptual · No es la web oficial</div>
+<button class="assistant-launch" id="assistantLaunch" type="button" aria-label="Abrir asistente de JDP Solar" aria-expanded="false" aria-controls="assistantPanel">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4.2"/></svg>
+</button>
+<aside class="assistant-panel" id="assistantPanel" aria-label="Asistente virtual JDP Solar" aria-hidden="true">
+<div class="assistant-top"><div class="assistant-identity"><div class="assistant-avatar">✳</div><div><div class="assistant-name">Asistente JDP Solar</div><div class="assistant-sub">Información sobre energía y autoconsumo</div></div></div><button class="assistant-close" id="assistantClose" type="button" aria-label="Cerrar asistente">×</button></div>
+<div class="assistant-status"><i></i> Vista previa · IA aún no conectada</div>
+<div class="assistant-content"><div class="assistant-bubble"><strong>¡Hola! Soy el asistente de JDP Solar.</strong><br>Estoy diseñado para ayudarte con dudas sobre autoconsumo fotovoltaico, instalaciones para viviendas y empresas, baterías, climatización y los pasos para solicitar un estudio.<br><br>Cuando se conecte la inteligencia artificial podré orientarte y, si lo necesitas, ayudarte a preparar una consulta para el equipo de JDP Solar.</div>
+<div class="assistant-suggestions"><span>¿Cómo funciona el autoconsumo?</span><span>¿Puedo instalar baterías?</span><span>Quiero un estudio para mi empresa</span><span>¿Qué ayudas puedo consultar?</span></div>
+<div class="assistant-disabled"><span>✦</span><span><b>Conexión pendiente.</b> Esta es la interfaz de demostración. El envío de mensajes se activará cuando se configure el servicio de IA.</span></div>
+</div>
+<div class="assistant-limit"><div class="assistant-limit-row"><span>Límite por conversación</span><strong>0 / 20 mensajes</strong></div><div class="assistant-meter"><span></span></div></div>
+</aside>
 <script>
 const $=s=>document.querySelector(s);
 const bill=$('#bill'), billOut=$('#billOut'), saving=$('#saving'), annual=$('#annual');
@@ -110,6 +149,20 @@ $('#menu').addEventListener('click',()=>{const n=$('#navlinks'),open=n.classList
 document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{$('#navlinks').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');$('#menu').textContent='☰';}));
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 $('#leadForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent('Nueva solicitud web - JDP Solar');const body=encodeURIComponent('Nombre: '+f.get('name')+'\nTeléfono: '+f.get('phone')+'\nEmail: '+f.get('email')+'\nProyecto: '+f.get('type')+'\nMensaje: '+f.get('message'));window.location.href='mailto:info@jdpsolar.es?subject='+subject+'&body='+body;});
+// Assistant preview. The system context is prepared for the future AI integration; no API token or network call is present.
+const JDP_ASSISTANT_CONTEXT = `Eres el asistente virtual de JDP Solar, empresa de soluciones energéticas con actividad en Azuqueca de Henares (Guadalajara, España). Trabajas exclusivamente para JDP Solar y atiendes a visitantes y potenciales clientes de su web.
+OBJETIVO: resolver dudas iniciales con claridad, explicar servicios y ayudar a orientar solicitudes comerciales para que el equipo humano pueda preparar un estudio.
+ÁREAS: autoconsumo y energía fotovoltaica para viviendas, empresas y comunidades; baterías y almacenamiento; electricidad; climatización; telecomunicaciones; mantenimiento; orientación general sobre trámites, legalización y posibles ayudas.
+ESTILO: español de España, cercano, profesional, claro y sin presión comercial. Haz una pregunta cada vez cuando falten datos.
+REGLAS: no inventes precios, ahorros garantizados, potencia, producción, plazos, disponibilidad, marcas, certificaciones, años de experiencia, número de instalaciones ni condiciones de garantía. La calculadora de la web es una simulación matemática orientativa, no un estudio técnico. No asegures que existen ayudas o bonificaciones: dependen del municipio, convocatoria, normativa y fecha; recomienda verificarlas antes de tomar decisiones. No presentes fotos ilustrativas como instalaciones reales. Si no sabes algo, dilo y ofrece que el equipo de JDP Solar lo confirme.
+DERIVACIÓN: para presupuestos, visitas, dimensionamiento, incidencias, garantías, contratos o decisiones técnicas, invita a contactar directamente con JDP Solar en info@jdpsolar.es o 949 86 95 02. No confirmes citas ni compromisos en nombre de la empresa.
+PRIVACIDAD: solicita solo los datos imprescindibles. No pidas contraseñas, datos bancarios ni documentación sensible. Explica que los datos de contacto deben enviarse por los canales oficiales.
+LÍMITE: máximo 20 mensajes por conversación, contando tanto mensajes del visitante como respuestas del asistente. Al llegar al límite, no aceptes más mensajes y ofrece contactar con el equipo humano.`;
+const assistantLaunch=$('#assistantLaunch'), assistantPanel=$('#assistantPanel');
+function setAssistantOpen(open){assistantPanel.classList.toggle('open',open);assistantPanel.setAttribute('aria-hidden',String(!open));assistantLaunch.setAttribute('aria-expanded',String(open));}
+assistantLaunch.addEventListener('click',()=>setAssistantOpen(!assistantPanel.classList.contains('open')));
+$('#assistantClose').addEventListener('click',()=>setAssistantOpen(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setAssistantOpen(false);});
 $('#year').textContent=new Date().getFullYear();
 </script>
 </body></html>
