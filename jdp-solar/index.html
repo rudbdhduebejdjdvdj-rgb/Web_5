@@ -44,6 +44,16 @@ footer{padding:27px 8vw;background:#0b1d18;color:#90a197;display:flex;justify-co
 .assistant-limit{border-top:1px solid #e8eee5;padding:12px 17px 15px;background:#fff}
 .assistant-limit-row{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#78877b;margin-bottom:9px}
 .assistant-meter{height:4px;background:#edf1ea;border-radius:9px;overflow:hidden}.assistant-meter span{display:block;width:0;height:100%;background:#9ac84c}
+.assistant-user-bubble{max-width:88%;margin:14px 0 14px auto;background:#eaf2df;border:1px solid #dce9cc;border-radius:16px 4px 16px 16px;padding:12px 14px;font-size:12px;line-height:1.7;color:#334638}
+.assistant-compose{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #e8eee5;background:#fff}
+.assistant-compose input{min-width:0;flex:1;border:1px solid #dfe7dc;border-radius:999px;padding:12px 14px;font-size:12px;outline:none;color:var(--ink)}
+.assistant-compose input:focus{border-color:#9bc84b}
+.assistant-compose button{width:40px;height:40px;border:0;border-radius:50%;background:var(--lime);color:var(--ink);font-size:21px;font-weight:700;cursor:pointer}
+.assistant-compose button:disabled,.assistant-compose input:disabled{opacity:.45;cursor:not-allowed}
+.assistant-suggestions{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.assistant-suggestions button{font-size:10px;border:1px solid #dce6d7;border-radius:999px;padding:8px 10px;color:#52664d;background:#fff;cursor:pointer}
+.assistant-suggestions button:hover{background:#f0f5e9}
+.assistant-demo-note{font-size:9px;color:#929d91;line-height:1.5;margin-top:8px}
 .assistant-disabled{display:flex;gap:9px;align-items:center;background:#f5f7f2;border:1px solid #e5ebe1;border-radius:12px;padding:12px;margin-top:12px;color:#718074;font-size:10px;line-height:1.5}
 .assistant-disabled b{color:var(--ink)}
 @media(max-width:720px){.assistant-launch{right:15px;bottom:15px;width:58px;height:58px}.assistant-panel{right:10px;bottom:82px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 100px));border-radius:20px}}
@@ -132,12 +142,15 @@ footer{padding:27px 8vw;background:#0b1d18;color:#90a197;display:flex;justify-co
 </button>
 <aside class="assistant-panel" id="assistantPanel" aria-label="Asistente virtual JDP Solar" aria-hidden="true">
 <div class="assistant-top"><div class="assistant-identity"><div class="assistant-avatar">✳</div><div><div class="assistant-name">Asistente JDP Solar</div><div class="assistant-sub">Información sobre energía y autoconsumo</div></div></div><button class="assistant-close" id="assistantClose" type="button" aria-label="Cerrar asistente">×</button></div>
-<div class="assistant-status"><i></i> Vista previa · IA aún no conectada</div>
-<div class="assistant-content"><div class="assistant-bubble"><strong>¡Hola! Soy el asistente de JDP Solar.</strong><br>Estoy diseñado para ayudarte con dudas sobre autoconsumo fotovoltaico, instalaciones para viviendas y empresas, baterías, climatización y los pasos para solicitar un estudio.<br><br>Cuando se conecte la inteligencia artificial podré orientarte y, si lo necesitas, ayudarte a preparar una consulta para el equipo de JDP Solar.</div>
-<div class="assistant-suggestions"><span>¿Cómo funciona el autoconsumo?</span><span>¿Puedo instalar baterías?</span><span>Quiero un estudio para mi empresa</span><span>¿Qué ayudas puedo consultar?</span></div>
-<div class="assistant-disabled"><span>✦</span><span><b>Conexión pendiente.</b> Esta es la interfaz de demostración. El envío de mensajes se activará cuando se configure el servicio de IA.</span></div>
+<div class="assistant-status"><i></i> Demo interactiva · respuestas automáticas de ejemplo</div>
+<div class="assistant-content" id="assistantMessages" aria-live="polite">
+<div class="assistant-bubble"><strong>¡Hola! Soy el asistente de JDP Solar.</strong><br>Puedo orientarte sobre autoconsumo fotovoltaico, instalaciones para viviendas y empresas, baterías y los pasos para solicitar un estudio. ¿Qué te gustaría saber?</div>
+<div class="assistant-user-bubble">Estoy pensando en poner placas solares en mi vivienda. ¿Por dónde empiezo?</div>
+<div class="assistant-bubble">¡Buena idea! El primer paso es revisar tu factura eléctrica, la ubicación y la superficie disponible de la cubierta. Con esos datos, el equipo de JDP Solar puede estudiar qué instalación tendría sentido para tu vivienda.</div>
+<div class="assistant-suggestions" id="assistantSuggestions"><button type="button">¿Cómo funcionan las baterías?</button><button type="button">Quiero un estudio para mi empresa</button><button type="button">¿Hay ayudas disponibles?</button></div>
 </div>
-<div class="assistant-limit"><div class="assistant-limit-row"><span>Límite por conversación</span><strong>0 / 20 mensajes</strong></div><div class="assistant-meter"><span></span></div></div>
+<div class="assistant-compose"><input id="assistantInput" type="text" maxlength="500" placeholder="Escribe tu pregunta..." aria-label="Escribe tu pregunta"><button id="assistantSend" type="button" aria-label="Enviar mensaje">↑</button></div>
+<div class="assistant-limit"><div class="assistant-limit-row"><span>Mensajes de esta conversación</span><strong id="assistantCount">2 / 20</strong></div><div class="assistant-meter"><span id="assistantMeterFill" style="width:10%"></span></div><div class="assistant-demo-note">Respuestas simuladas para probar la interfaz. La IA real se conectará más adelante.</div></div>
 </aside>
 <script>
 const $=s=>document.querySelector(s);
@@ -149,6 +162,66 @@ $('#menu').addEventListener('click',()=>{const n=$('#navlinks'),open=n.classList
 document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{$('#navlinks').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');$('#menu').textContent='☰';}));
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 $('#leadForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent('Nueva solicitud web - JDP Solar');const body=encodeURIComponent('Nombre: '+f.get('name')+'\nTeléfono: '+f.get('phone')+'\nEmail: '+f.get('email')+'\nProyecto: '+f.get('type')+'\nMensaje: '+f.get('message'));window.location.href='mailto:info@jdpsolar.es?subject='+subject+'&body='+body;});
+// Interactive scripted demo. Replies are fixed examples, not generated by an AI model.
+let assistantMessageCount = 2; // The two preloaded example bubbles.
+const assistantMessages = $('#assistantMessages');
+const assistantInput = $('#assistantInput');
+const assistantSend = $('#assistantSend');
+const assistantCount = $('#assistantCount');
+const assistantMeterFill = $('#assistantMeterFill');
+function updateAssistantCounter(){
+  assistantCount.textContent = assistantMessageCount+' / 20';
+  assistantMeterFill.style.width=(assistantMessageCount/20*100)+'%';
+  const finished=assistantMessageCount>=20;
+  assistantInput.disabled=finished;
+  assistantSend.disabled=finished;
+  assistantInput.placeholder=finished?'Has alcanzado los 20 mensajes':'Escribe tu pregunta...';
+  if(finished){
+    const note=document.createElement('div');
+    note.className='assistant-demo-note';
+    note.textContent='Has llegado al límite de 20 mensajes de esta demo. Para continuar, contacta con JDP Solar en info@jdpsolar.es o 949 86 95 02.';
+    assistantMessages.appendChild(note);
+  }
+}
+function scriptedReply(message){
+  const m=message.toLocaleLowerCase('es');
+  if(/bater[ií]a|almacenamiento/.test(m)) return 'Las baterías permiten almacenar parte de la energía solar para utilizarla más tarde. Para saber si te convienen hay que revisar tus horarios de consumo, la instalación y la compatibilidad del inversor. JDP Solar puede estudiar tu caso.';
+  if(/empresa|nave|negocio|industrial/.test(m)) return 'Para una empresa conviene analizar la factura, la potencia contratada, los horarios de actividad y la superficie de cubierta. Con esa información JDP Solar puede preparar un estudio adaptado al negocio.';
+  if(/ayuda|subvenci|ibi|icio|deducci/.test(m)) return 'Puede haber ayudas o bonificaciones según el municipio y la convocatoria vigente, pero no están disponibles en todos los lugares ni para todos los casos. Es importante comprobar los requisitos oficiales antes de contar con ellas.';
+  if(/precio|cu[aá]nto cuesta|presupuesto|coste/.test(m)) return 'El precio depende de la potencia, los componentes, la cubierta y la complejidad del montaje. No sería responsable darte una cifra sin estudiar esos datos. Puedes solicitar una valoración al equipo de JDP Solar.';
+  if(/ahorro|factura|luz|electricidad/.test(m)) return 'El ahorro depende de cuánta energía consumes cuando producen los paneles, de la orientación, las sombras y tu tarifa. La calculadora de esta web es solo una simulación inicial; el ahorro real requiere un estudio técnico.';
+  if(/instal|placa|panel|tejado|cubierta|vivienda|casa/.test(m)) return 'Para valorar una instalación necesitamos conocer tu localidad, el importe aproximado de tu factura y las características de la cubierta. El equipo de JDP Solar puede revisar esos datos y orientarte sobre el siguiente paso.';
+  if(/contact|tel[eé]fono|correo|hablar/.test(m)) return 'Puedes contactar directamente con JDP Solar en info@jdpsolar.es o llamando al 949 86 95 02. Así podrán resolver tu consulta y valorar si hace falta una visita.';
+  return 'Gracias por tu pregunta. Para orientarte bien necesitaríamos conocer un poco más sobre tu vivienda o negocio y tu consumo eléctrico. Si se trata de un presupuesto o una cuestión técnica concreta, el equipo de JDP Solar podrá confirmarlo.';
+}
+function addAssistantBubble(text,isUser){
+  const bubble=document.createElement('div');
+  bubble.className=isUser?'assistant-user-bubble':'assistant-bubble';
+  bubble.textContent=text;
+  assistantMessages.appendChild(bubble);
+  assistantMessages.scrollTop=assistantMessages.scrollHeight;
+}
+function sendAssistantMessage(text){
+  const message=(text||assistantInput.value).trim();
+  if(!message||assistantMessageCount>=20)return;
+  assistantMessageCount++;
+  addAssistantBubble(message,true);
+  assistantInput.value='';
+  document.querySelector('#assistantSuggestions')?.remove();
+  updateAssistantCounter();
+  const reply=scriptedReply(message);
+  if(assistantMessageCount<20){
+    assistantMessageCount++;
+    addAssistantBubble(reply,false);
+    updateAssistantCounter();
+  }
+  assistantMessages.scrollTop=assistantMessages.scrollHeight;
+}
+assistantSend.addEventListener('click',()=>sendAssistantMessage());
+assistantInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendAssistantMessage();}});
+$('#assistantSuggestions').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>sendAssistantMessage(button.textContent)));
+updateAssistantCounter();
+
 // Assistant preview. The system context is prepared for the future AI integration; no API token or network call is present.
 const JDP_ASSISTANT_CONTEXT = `Eres el asistente virtual de JDP Solar, empresa de soluciones energéticas con actividad en Azuqueca de Henares (Guadalajara, España). Trabajas exclusivamente para JDP Solar y atiendes a visitantes y potenciales clientes de su web.
 OBJETIVO: resolver dudas iniciales con claridad, explicar servicios y ayudar a orientar solicitudes comerciales para que el equipo humano pueda preparar un estudio.
